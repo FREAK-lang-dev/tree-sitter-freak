@@ -1,0 +1,62 @@
+=======================
+Native C library blocks
+=======================
+
+use std::ffi
+
+extern [C, link="math", if target_arch = "x86_64"] {
+    @link_name("sqrt")
+    task root(value: c_double) -> c_double
+}
+
+extern [system, load="example", if target_os = "windows"] {
+    task name() -> *const c_char;
+}
+
+extern task legacy(value: int) -> int
+
+---
+
+(source_file
+  (use_import
+    (module_path
+      (identifier)
+      (identifier)))
+  (extern_block
+    (extern_option)
+    (extern_option
+      (string
+        (string_content)))
+    (extern_option
+      (string
+        (string_content)))
+    (extern_member
+      (extern_attribute
+        (string
+          (string_content)))
+      (identifier)
+      (extern_parameter
+        (identifier)
+        (extern_type
+          (identifier)))
+      (extern_type
+        (identifier))))
+  (extern_block
+    (extern_option)
+    (extern_option
+      (string
+        (string_content)))
+    (extern_option
+      (string
+        (string_content)))
+    (extern_member
+      (identifier)
+      (extern_type
+        (identifier))))
+  (extern_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)))
