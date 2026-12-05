@@ -1,0 +1,6 @@
+{
+  "name": "tree-sitter-koma",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for Kamishibai templates",
+  "license": "MIT"
+}
