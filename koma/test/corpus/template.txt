@@ -1,0 +1,71 @@
+===========================
+Kamishibai template surface
+===========================
+
+@-- counter card
+@use kamishibai::{cued_form}
+@koma counter
+@hold words roster
+@cue bump {
+    if true { stir count = count + 1 }
+    pilot caption = "}"
+}
+@code pilot id = "a"
+@if count > 1 {
+<button @click="bump" ?disabled="{count > 9}">{count}</button>
+} @else if count == 0 {
+<koma:card @key="{id}"/>
+} @else {
+\{literal\} {!caption}
+}
+
+---
+
+(source_file
+  (template_comment)
+  (directive
+    (line_code))
+  (declaration
+    (identifier))
+  (directive
+    (line_code))
+  (cue
+    (identifier)
+    (code_block
+      (freak_code
+        (code_block
+          (freak_code
+            (mutation))))))
+  (code
+    (line_code))
+  (control
+    (condition))
+  (tag
+    (tag_name)
+    (attribute
+      (binding_name)
+      (double_value))
+    (attribute
+      (binding_name)
+      (double_value
+        (hole
+          (freak_code)))))
+  (hole
+    (freak_code))
+  (tag
+    (tag_name))
+  (control
+    (condition))
+  (tag
+    (tag_name)
+    (attribute
+      (binding_name)
+      (double_value
+        (hole
+          (freak_code)))))
+  (control)
+  (escape)
+  (text)
+  (escape)
+  (hole
+    (freak_code)))
